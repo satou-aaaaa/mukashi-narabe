@@ -64,7 +64,7 @@ button.sub:disabled{color:var(--ink2);border-style:dashed;cursor:default}
 .line li.new{animation:pop .3s ease-out}
 @keyframes pop{from{transform:scale(.96);background:#fff3c4}to{transform:none}}
 .cards{display:flex;flex-direction:column;gap:8px}
-.cards button{all:unset;box-sizing:border-box;cursor:pointer;min-height:56px;border-radius:12px;border:2px solid var(--ink2);background:var(--paper);padding:10px 12px;font-size:16px;line-height:1.55;box-shadow:0 3px 0 #d6c9b0;text-align:left}
+.cards button{all:unset;box-sizing:border-box;text-wrap:pretty;cursor:pointer;min-height:56px;border-radius:12px;border:2px solid var(--ink2);background:var(--paper);padding:10px 12px;font-size:16px;line-height:1.55;box-shadow:0 3px 0 #d6c9b0;text-align:left}
 .cards button:active{transform:translateY(2px);box-shadow:none}
 .cards button.hint{border:3px dashed var(--ai);background:#eef4fa}
 .cards button.hint::before{content:"👉 ";}

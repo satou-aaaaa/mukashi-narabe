@@ -283,6 +283,16 @@ try {
     check("保存してあった問題がこわれていたら、使わずにホームへ戻る", await p.evaluate((K) => { localStorage.setItem(K, JSON.stringify({ v: 1, tut: true, runs: { p: { mode: "p", date: "x", id: "z", res: [], list: [{ t: 0, first: true, s: [0, 9], deal: [9] }] } } })); window.__mk.play("p"); return !!document.getElementById("go-d") && !window.__mk.load().runs.p; }, KEY));
     await p.close(); }
 
+  // 2026-12-22 カードの字が「生まれ／る」のように最後の行に1字だけ残っていた：全部の場面の文を、スマホ幅（390・320）で並べて最後の行が2字以上あること
+  for (const w of [390, 320]) { const p = await newPage({ viewport: { width: w, height: 844 } }); await closeHow(p);
+    await p.evaluate(() => window.__mk.startRun("p", window.MKG.TALES[0].id));
+    const orphans = await p.evaluate(() => { const box = document.querySelector("#cards"), src = box.querySelector("button"), out = [];
+      for (const t of window.MKG.TALES) for (const sc of t.s) { const b = src.cloneNode(true); b.textContent = sc; box.appendChild(b);
+        const n = b.firstChild, r = document.createRange(); let tops = [], last = null;
+        for (let i = 0; i < sc.length; i++) { r.setStart(n, i); r.setEnd(n, i + 1); const q = r.getClientRects()[0]; if (!q) continue; const top = Math.round(q.top); if (top !== last) { tops.push(0); last = top; } tops[tops.length - 1]++; }
+        if (tops.length > 1 && tops[tops.length - 1] < 2) out.push(sc); b.remove(); }
+      return out; });
+    check(`場面のカードの字：最後の行に1字だけ残らない（幅${w}px・全お話）`, orphans.length === 0, orphans.slice(0, 5).join(" / ")); await p.close(); }
   // スマホ幅 320px・押せる所の大きさ
   { const p = await newPage({ viewport: { width: 320, height: 640 } }); await closeHow(p);
     const over = async () => p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
